@@ -3,9 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const Cart = () => {
   const { items, removeItem, updateQuantity, totalPrice } = useCart();
+  const navigate = useNavigate();
+  const { user, loading } = useAuth();
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("id-ID", {
@@ -123,11 +127,17 @@ const Cart = () => {
                     </div>
                   </div>
                 </div>
-                <NavLink to="/checkout">
-                  <Button className="w-full" size="lg">
-                    Checkout
-                  </Button>
-                </NavLink>
+                <Button
+                  className="w-full"
+                  size="lg"
+                  onClick={() => {
+                    if (loading) return;
+                    if (!user) navigate("/auth");
+                    else navigate("/checkout");
+                  }}
+                >
+                  {loading ? "Memuat..." : "Checkout"}
+                </Button>
                 <NavLink to="/products">
                   <Button variant="outline" className="w-full">
                     Lanjut Belanja
