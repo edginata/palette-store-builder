@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -63,7 +62,10 @@ const Checkout = () => {
     }).format(price);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // WhatsApp number
+  const WHATSAPP_NUMBER = "6281939705360";
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.name || !formData.email || !formData.phone || !formData.address) {
@@ -74,43 +76,30 @@ const Checkout = () => {
     setLoading(true);
     
     try {
-      // Create order
-      const { data: order, error: orderError } = await supabase
-        .from("orders")
-        .insert({
-          user_id: user?.id || null,
-          customer_name: formData.name,
-          customer_email: formData.email,
-          customer_phone: formData.phone,
-          customer_address: formData.address,
-          payment_method: paymentMethod,
-          total_amount: totalPrice,
-          status: "pending",
-        })
-        .select()
-        .single();
-
-      if (orderError) throw orderError;
-
-      // Create order items
-      const orderItems = items.map(item => ({
-        order_id: order.id,
-        product_id: item.id,
-        product_name: item.name,
-        product_price: item.price,
-        quantity: item.quantity,
-        subtotal: item.price * item.quantity,
-      }));
-
-      const { error: itemsError } = await supabase
-        .from("order_items")
-        .insert(orderItems);
-
-      if (itemsError) throw itemsError;
-
-      toast.success("Pesanan berhasil dibuat! Silakan lakukan pembayaran.");
+      // Generate WhatsApp message with order details
+      let message = "*Pesanan Baru dari Talietnik*%0A%0A";
+      message += `*Nama:* ${formData.name}%0A`;
+      message += `*Email:* ${formData.email}%0A`;
+      message += `*Telepon:* ${formData.phone}%0A`;
+      message += `*Alamat:* ${formData.address}%0A%0A`;
+      message += `*Metode Pembayaran:* ${paymentMethod === "midtrans" ? "Midtrans (E-wallet, Transfer, dll)" : "Transfer Bank Manual"}%0A%0A`;
+      message += "*Detail Produk:*%0A";
       
-      // Clear cart after successful order
+      items.forEach((item) => {
+        const itemTotal = formatPrice(item.price * item.quantity);
+        message += `• ${item.name} x${item.quantity} = ${itemTotal}%0A`;
+      });
+      
+      const totalFormatted = formatPrice(totalPrice);
+      message += `%0A*Total: ${totalFormatted}*`;
+
+      // Redirect to WhatsApp with pre-filled message
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(whatsappUrl, "_blank");
+      
+      toast.success("Membuka WhatsApp untuk konfirmasi pesanan...");
+      
+      // Clear cart after opening WhatsApp
       clearCart();
     } catch (error: any) {
       toast.error(error.message || "Terjadi kesalahan saat memproses pesanan.");
@@ -149,7 +138,7 @@ const Checkout = () => {
           <div className="lg:col-span-2 space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="font-display">Informasi Pembeli</CardTitle>
+                <CardTitle className="font-display">Data Penerima</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
@@ -258,8 +247,11 @@ const Checkout = () => {
                   </div>
                 </div>
                 <Button type="submit" className="w-full" size="lg" disabled={loading}>
-                  {loading ? "Memproses..." : "Bayar Sekarang"}
+                  {loading ? "Memproses..." : "Bayar Sekarang via WhatsApp"}
                 </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  Klik tombol untuk mengirim pesanan ke WhatsApp
+                </p>
               </CardContent>
             </Card>
           </div>
