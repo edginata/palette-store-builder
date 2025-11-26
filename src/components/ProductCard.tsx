@@ -20,7 +20,7 @@ export const ProductCard = ({
     }).format(price);
   };
   return <Card className="group overflow-hidden shadow-elegant hover:shadow-hover transition-all duration-300">
-      <div className="relative overflow-hidden aspect-square">
+      <div className="relative overflow-hidden aspect-square hover:scale-105 transition-transform duration-300">
         
         {product.stock < 10 && <span className="absolute top-2 right-2 bg-accent text-accent-foreground px-2 py-1 rounded-md text-xs font-medium">
             Stok Terbatas

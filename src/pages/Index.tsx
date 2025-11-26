@@ -45,7 +45,7 @@ const Index = () => {
             <p className="font-body text-xl md:text-2xl text-foreground/90 mb-8 leading-relaxed">
               Koleksi Batik Tradisional & Modern Berkualitas Tinggi
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-4 animate-slide-in-left" style={{ animationDelay: '0.2s' }}>
               <NavLink to="/products">
                 <Button size="lg" className="font-body text-lg group">
                   Lihat Koleksi
@@ -73,7 +73,7 @@ const Index = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-stagger">
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -92,7 +92,7 @@ const Index = () => {
       <section className="bg-muted py-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
+            <div className="text-center animate-scale-up" style={{ animationDelay: '0s' }}>
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-3xl">✨</span>
               </div>
@@ -104,7 +104,7 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="text-center">
+            <div className="text-center animate-scale-up" style={{ animationDelay: '0.1s' }}>
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-3xl">🎨</span>
               </div>
@@ -116,7 +116,7 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="text-center">
+            <div className="text-center animate-scale-up" style={{ animationDelay: '0.2s' }}>
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-3xl">🚚</span>
               </div>
