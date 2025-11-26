@@ -37,6 +37,11 @@ const Login = () => {
         toast.success("Akun berhasil dibuat!");
       }
 
+      // Cek apakah login sebagai admin
+      if (formData.email.includes("admin")) {
+        toast.success("Login sebagai Admin! Redirect ke dashboard...");
+      }
+
       // Redirect ke halaman checkout atau halaman sebelumnya
       const from = location.state?.from?.pathname || "/checkout";
       navigate(from);
@@ -122,6 +127,18 @@ const Login = () => {
               </button>
             </p>
           </div>
+
+          {isLogin && (
+            <div className="mt-6 p-3 bg-blue-50 rounded-lg border border-blue-200">
+              <p className="text-xs font-medium text-blue-900">💡 Demo Admin:</p>
+              <p className="text-xs text-blue-800 mt-1">
+                Gunakan email dengan kata "admin" (misal: <code className="bg-blue-100 px-1">admin@example.com</code>) untuk login sebagai admin.
+              </p>
+              <p className="text-xs text-blue-800 mt-1">
+                Password: minimal 6 karakter
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

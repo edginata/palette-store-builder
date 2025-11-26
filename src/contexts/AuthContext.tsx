@@ -4,11 +4,13 @@ interface User {
   id: string;
   email: string;
   name: string;
+  role: "user" | "admin";
 }
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
+  isAdmin: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   register: (email: string, password: string, name: string) => Promise<void>;
@@ -41,10 +43,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         throw new Error("Password minimal 6 karakter");
       }
 
+      // Demo: email dengan "admin" akan menjadi admin
+      const isAdminUser = email.includes("admin");
+
       const newUser: User = {
         id: Math.random().toString(36).substring(7),
         email,
         name: email.split("@")[0],
+        role: isAdminUser ? "admin" : "user",
       };
 
       setUser(newUser);
@@ -64,10 +70,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         throw new Error("Password minimal 6 karakter");
       }
 
+      // Demo: email dengan "admin" akan menjadi admin
+      const isAdminUser = email.includes("admin");
+
       const newUser: User = {
         id: Math.random().toString(36).substring(7),
         email,
         name,
+        role: isAdminUser ? "admin" : "user",
       };
 
       setUser(newUser);
@@ -87,6 +97,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       value={{
         user,
         isAuthenticated: !!user,
+        isAdmin: user?.role === "admin" || false,
         login,
         logout,
         register,
