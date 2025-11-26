@@ -8,7 +8,7 @@ export const Footer = () => {
           {/* Brand */}
           <div>
             <h3 className="font-display text-xl font-bold text-primary mb-4">
-              Talietnik Batik Emporium
+              Talietnik
             </h3>
             <p className="text-sm text-muted-foreground font-body leading-relaxed">
               Koleksi batik tradisional dan modern berkualitas tinggi untuk setiap momen spesial Anda.
@@ -47,11 +47,11 @@ export const Footer = () => {
             <ul className="space-y-3 font-body text-sm">
               <li className="flex items-center space-x-2 text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                <span>+62 812-3456-7890</span>
+                <span>+6285693413822</span>
               </li>
               <li className="flex items-center space-x-2 text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                <span>info@talietnik.com</span>
+                <span>tining.talietnik@gmail.com</span>
               </li>
               <li className="flex items-center space-x-4 mt-4">
                 <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
@@ -67,7 +67,7 @@ export const Footer = () => {
 
         <div className="mt-8 pt-8 border-t border-border text-center">
           <p className="text-sm text-muted-foreground font-body">
-            © 2024 Talietnik Batik Emporium. All rights reserved.
+            © 2017 Talietnik. All rights reserved.
           </p>
         </div>
       </div>

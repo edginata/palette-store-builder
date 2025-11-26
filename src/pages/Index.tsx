@@ -24,7 +24,7 @@ const Index = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
             <h1 className="font-display text-5xl md:text-7xl font-bold text-foreground mb-6 animate-fade-in">
-              Talietnik Batik Emporium
+              Talietnik
             </h1>
             <p className="font-body text-xl md:text-2xl text-foreground/90 mb-8 leading-relaxed">
               Koleksi Batik Tradisional & Modern Berkualitas Tinggi

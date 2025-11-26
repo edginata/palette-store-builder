@@ -4,14 +4,16 @@ const About = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-3xl mx-auto">
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Tentang Talietnik Batik Emporium
+            Tentang Talietnik
           </h1>
           
           <div className="prose prose-lg max-w-none space-y-6 font-body text-muted-foreground">
             <p className="text-lg leading-relaxed">
-              Talietnik Batik Emporium adalah destinasi terpercaya untuk koleksi batik berkualitas tinggi 
-              dengan desain tradisional dan modern. Kami berkomitmen untuk melestarikan warisan budaya Indonesia 
-              sambil menghadirkan inovasi dalam setiap karya batik kami.
+              Talietnik mulai berkegiatan di awal  2017,  launching secara resminya ditandai dengan penjualan di event konferensi gereja baptis SE Asia Pasifik di Jogja pada tanggal 18-21 September 2017
+Talietnik sendiri menjual produk yang berbahan batik, lurik dan jumputan.  Alasan mengapa ketiga bahan tersebut yang digunakan karena bahan tersebut mudah diperoleh di sekeliling
+Produk yang dijual bisa produk sendiri ato menjual produk orang lain( reseller) sesuai permintaan pelanggan. Baik itu untuk perseorangan maupun seragam
+Adapun jenis produk yang dijual meliputi : Blus, Hem, Dress, Tote bag, Sprei, Taplak, Tatakan gelas, Bros, Selendang , Kaos, dan Clutch. 
+Pemasaran dilakukan lewat sosial media Facebook, Instagram, WhatsApp
             </p>
 
             <h2 className="font-display text-2xl font-bold text-foreground mt-8 mb-4">
@@ -47,10 +49,10 @@ const About = () => {
                 Hubungi Kami
               </h2>
               <p className="leading-relaxed mb-2">
-                <strong>Email:</strong> info@talietnik.com
+                <strong>Instagram:</strong> tining.talietnik 
               </p>
               <p className="leading-relaxed mb-2">
-                <strong>Telepon:</strong> +62 812-3456-7890
+                <strong>Telepon:</strong> +6285693413822
               </p>
               <p className="leading-relaxed">
                 <strong>Jam Operasional:</strong> Senin - Sabtu, 09.00 - 18.00 WIB

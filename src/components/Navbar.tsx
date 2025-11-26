@@ -19,7 +19,7 @@ export const Navbar = () => {
         <div className="flex h-16 items-center justify-between">
           <NavLink to="/" className="flex items-center space-x-2">
             <h1 className="font-display text-2xl font-bold text-primary">
-              Talietnik Batik
+              Talietnik
             </h1>
           </NavLink>
 
