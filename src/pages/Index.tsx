@@ -1,12 +1,28 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
-import { sampleProducts } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
+import { Product } from "@/types/product";
 import { NavLink } from "@/components/NavLink";
 import { ArrowRight } from "lucide-react";
 import heroBatik from "@/assets/hero-batik.jpg";
 
 const Index = () => {
-  const featuredProducts = sampleProducts.filter((p) => p.featured);
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    loadFeaturedProducts();
+  }, []);
+
+  const loadFeaturedProducts = async () => {
+    const { data } = await supabase
+      .from("products")
+      .select("*")
+      .eq("featured", true)
+      .limit(3);
+    
+    if (data) setFeaturedProducts(data);
+  };
 
   return (
     <div className="min-h-screen bg-background">
