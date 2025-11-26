@@ -3,35 +3,28 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
-
 interface ProductCardProps {
   product: Product;
 }
-
-export const ProductCard = ({ product }: ProductCardProps) => {
-  const { addItem } = useCart();
-
+export const ProductCard = ({
+  product
+}: ProductCardProps) => {
+  const {
+    addItem
+  } = useCart();
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
       currency: "IDR",
-      minimumFractionDigits: 0,
+      minimumFractionDigits: 0
     }).format(price);
   };
-
-  return (
-    <Card className="group overflow-hidden shadow-elegant hover:shadow-hover transition-all duration-300">
+  return <Card className="group overflow-hidden shadow-elegant hover:shadow-hover transition-all duration-300">
       <div className="relative overflow-hidden aspect-square">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-        />
-        {product.stock < 10 && (
-          <span className="absolute top-2 right-2 bg-accent text-accent-foreground px-2 py-1 rounded-md text-xs font-medium">
+        
+        {product.stock < 10 && <span className="absolute top-2 right-2 bg-accent text-accent-foreground px-2 py-1 rounded-md text-xs font-medium">
             Stok Terbatas
-          </span>
-        )}
+          </span>}
       </div>
       <CardContent className="p-4 space-y-2">
         <p className="text-xs text-muted-foreground font-body uppercase tracking-wide">
@@ -48,16 +41,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         </p>
       </CardContent>
       <CardFooter className="p-4 pt-0">
-        <Button
-          onClick={() => addItem(product)}
-          disabled={product.stock === 0}
-          className="w-full font-body"
-          size="lg"
-        >
+        <Button onClick={() => addItem(product)} disabled={product.stock === 0} className="w-full font-body" size="lg">
           <ShoppingCart className="mr-2 h-4 w-4" />
           {product.stock === 0 ? "Stok Habis" : "Tambah ke Keranjang"}
         </Button>
       </CardFooter>
-    </Card>
-  );
+    </Card>;
 };
