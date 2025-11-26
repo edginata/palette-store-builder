@@ -1,11 +1,13 @@
-import { ShoppingCart, Menu } from "lucide-react";
+import { ShoppingCart, Menu, User, LogOut, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/hooks/useAuth";
 import { NavLink } from "@/components/NavLink";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export const Navbar = () => {
   const { totalItems } = useCart();
+  const { user, isAdmin, signOut } = useAuth();
 
   const navLinks = [
     { to: "/", label: "Beranda" },
@@ -35,6 +37,16 @@ export const Navbar = () => {
                 {link.label}
               </NavLink>
             ))}
+            {isAdmin && (
+              <NavLink
+                to="/admin"
+                className="font-body text-sm font-medium text-foreground/80 hover:text-primary transition-colors flex items-center gap-1"
+                activeClassName="text-primary"
+              >
+                <Shield className="h-4 w-4" />
+                Admin
+              </NavLink>
+            )}
           </div>
 
           <div className="flex items-center space-x-4">
@@ -48,6 +60,20 @@ export const Navbar = () => {
                 )}
               </Button>
             </NavLink>
+
+            {user ? (
+              <Button variant="ghost" size="sm" onClick={signOut} className="hidden md:flex">
+                <LogOut className="h-4 w-4 mr-2" />
+                Keluar
+              </Button>
+            ) : (
+              <NavLink to="/auth" className="hidden md:block">
+                <Button variant="ghost" size="sm">
+                  <User className="h-4 w-4 mr-2" />
+                  Masuk
+                </Button>
+              </NavLink>
+            )}
 
             {/* Mobile Menu */}
             <Sheet>
@@ -68,6 +94,29 @@ export const Navbar = () => {
                       {link.label}
                     </NavLink>
                   ))}
+                  {isAdmin && (
+                    <NavLink
+                      to="/admin"
+                      className="font-body text-lg font-medium text-foreground/80 hover:text-primary transition-colors flex items-center gap-2"
+                      activeClassName="text-primary"
+                    >
+                      <Shield className="h-5 w-5" />
+                      Admin
+                    </NavLink>
+                  )}
+                  {user ? (
+                    <Button variant="ghost" onClick={signOut} className="justify-start">
+                      <LogOut className="h-5 w-5 mr-2" />
+                      Keluar
+                    </Button>
+                  ) : (
+                    <NavLink to="/auth">
+                      <Button variant="ghost" className="justify-start">
+                        <User className="h-5 w-5 mr-2" />
+                        Masuk
+                      </Button>
+                    </NavLink>
+                  )}
                 </div>
               </SheetContent>
             </Sheet>

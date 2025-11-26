@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,7 +13,9 @@ import { NavLink } from "@/components/NavLink";
 
 const Checkout = () => {
   const { items, totalPrice, clearCart } = useCart();
+  const { user } = useAuth();
   const [paymentMethod, setPaymentMethod] = useState("midtrans");
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,7 +31,7 @@ const Checkout = () => {
     }).format(price);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.name || !formData.email || !formData.phone || !formData.address) {
@@ -35,16 +39,52 @@ const Checkout = () => {
       return;
     }
 
-    // Simulate payment processing
-    toast.success("Pesanan berhasil dibuat! Silakan lakukan pembayaran.");
+    setLoading(true);
     
-    // In production, integrate with Midtrans or other payment gateway here
-    console.log("Order data:", { formData, paymentMethod, items, totalPrice });
-    
-    // Clear cart after successful order
-    setTimeout(() => {
+    try {
+      // Create order
+      const { data: order, error: orderError } = await supabase
+        .from("orders")
+        .insert({
+          user_id: user?.id || null,
+          customer_name: formData.name,
+          customer_email: formData.email,
+          customer_phone: formData.phone,
+          customer_address: formData.address,
+          payment_method: paymentMethod,
+          total_amount: totalPrice,
+          status: "pending",
+        })
+        .select()
+        .single();
+
+      if (orderError) throw orderError;
+
+      // Create order items
+      const orderItems = items.map(item => ({
+        order_id: order.id,
+        product_id: item.id,
+        product_name: item.name,
+        product_price: item.price,
+        quantity: item.quantity,
+        subtotal: item.price * item.quantity,
+      }));
+
+      const { error: itemsError } = await supabase
+        .from("order_items")
+        .insert(orderItems);
+
+      if (itemsError) throw itemsError;
+
+      toast.success("Pesanan berhasil dibuat! Silakan lakukan pembayaran.");
+      
+      // Clear cart after successful order
       clearCart();
-    }, 2000);
+    } catch (error: any) {
+      toast.error(error.message || "Terjadi kesalahan saat memproses pesanan.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (items.length === 0) {
@@ -185,8 +225,8 @@ const Checkout = () => {
                     </div>
                   </div>
                 </div>
-                <Button type="submit" className="w-full" size="lg">
-                  Bayar Sekarang
+                <Button type="submit" className="w-full" size="lg" disabled={loading}>
+                  {loading ? "Memproses..." : "Bayar Sekarang"}
                 </Button>
               </CardContent>
             </Card>

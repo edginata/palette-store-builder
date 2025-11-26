@@ -1,16 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ProductCard } from "@/components/ProductCard";
-import { sampleProducts } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
+import { Product } from "@/types/product";
 import { Button } from "@/components/ui/button";
 
 const Products = () => {
+  const [products, setProducts] = useState<Product[]>([]);
   const [filter, setFilter] = useState<string>("all");
 
-  const categories = ["all", "Batik Tulis", "Batik Cap", "Batik Printing"];
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  const loadProducts = async () => {
+    const { data } = await supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+    
+    if (data) setProducts(data);
+  };
+
+  const categories = ["all", ...new Set(products.map(p => p.category))];
   
   const filteredProducts = filter === "all" 
-    ? sampleProducts 
-    : sampleProducts.filter(p => p.category === filter);
+    ? products 
+    : products.filter(p => p.category === filter);
 
   return (
     <div className="min-h-screen bg-background">
