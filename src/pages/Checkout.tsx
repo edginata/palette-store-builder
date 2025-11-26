@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,8 +13,9 @@ import { toast } from "sonner";
 import { NavLink } from "@/components/NavLink";
 
 const Checkout = () => {
+  const navigate = useNavigate();
   const { items, totalPrice, clearCart } = useCart();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [paymentMethod, setPaymentMethod] = useState("midtrans");
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -22,6 +24,36 @@ const Checkout = () => {
     phone: "",
     address: "",
   });
+
+  // Redirect ke auth jika belum login
+  if (!authLoading && !user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-blue-50 p-4">
+        <Card className="w-full max-w-md text-center">
+          <CardHeader>
+            <CardTitle className="text-2xl">Login Diperlukan</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-gray-600">
+              Anda harus login terlebih dahulu untuk melakukan checkout.
+            </p>
+            <Button
+              onClick={() => navigate("/auth")}
+              className="w-full"
+              size="lg"
+            >
+              Ke Halaman Login
+            </Button>
+            <NavLink to="/cart">
+              <Button variant="outline" className="w-full">
+                Kembali ke Keranjang
+              </Button>
+            </NavLink>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("id-ID", {
