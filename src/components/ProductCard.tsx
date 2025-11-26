@@ -19,13 +19,22 @@ export const ProductCard = ({
       minimumFractionDigits: 0
     }).format(price);
   };
-  return <Card className="group overflow-hidden shadow-elegant hover:shadow-hover transition-all duration-300">
+  return (
+    <Card className="group overflow-hidden shadow-elegant hover:shadow-hover transition-all duration-300">
       <div className="relative overflow-hidden aspect-square hover:scale-105 transition-transform duration-300">
-        
-        {product.stock < 10 && <span className="absolute top-2 right-2 bg-accent text-accent-foreground px-2 py-1 rounded-md text-xs font-medium">
+        <img
+          src={product.image || "/placeholder.svg"}
+          alt={product.name}
+          className="w-full h-full object-cover"
+        />
+
+        {product.stock < 10 && (
+          <span className="absolute top-2 right-2 bg-accent text-accent-foreground px-2 py-1 rounded-md text-xs font-medium">
             Stok Terbatas
-          </span>}
+          </span>
+        )}
       </div>
+
       <CardContent className="p-4 space-y-2">
         <p className="text-xs text-muted-foreground font-body uppercase tracking-wide">
           {product.category}
@@ -46,5 +55,6 @@ export const ProductCard = ({
           {product.stock === 0 ? "Stok Habis" : "Tambah ke Keranjang"}
         </Button>
       </CardFooter>
-    </Card>;
+    </Card>
+  );
 };
