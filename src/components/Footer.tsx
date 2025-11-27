@@ -67,7 +67,7 @@ export const Footer = () => {
 
         <div className="mt-8 pt-8 border-t border-border text-center">
           <p className="text-sm text-muted-foreground font-body">
-            © 2017 Talietnik. All rights reserved.
+            made by maria pplg c
           </p>
         </div>
       </div>
